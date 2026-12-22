@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Link from 'next/link';
 
 export const AboutSection = () => (
   <section id="about-us" className="w-full bg-white py-10 md:py-16">
@@ -19,6 +20,15 @@ export const AboutSection = () => (
             </span>
             {' '}— Toshkentda gilam yuvish, mebel tozalash va professional klining
             xizmatlari. 7+ yillik tajriba, 3000+ mamnun mijoz.
+          </p>
+          <p className="text-base md:text-lg text-gray-700">
+            <Link href="/gilam-yuvish" className="text-[#3a7d1e] font-semibold hover:underline">
+              Gilam yuvish narxi va jarayoni
+            </Link>
+            {' · '}
+            <Link href="/baholar" className="text-[#3a7d1e] font-semibold hover:underline">
+              Mijozlar sharhlari
+            </Link>
           </p>
         </div>
 

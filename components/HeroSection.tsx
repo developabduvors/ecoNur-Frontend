@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
 
 export const HeroSection = () => {
   return (
@@ -37,18 +38,19 @@ export const HeroSection = () => {
             <nav className="flex-1 flex justify-center">
               <ul className="flex items-center gap-1">
                 {[
-                  { label: 'Biz haqimizda', href: '#about' },
+                  { label: 'Biz haqimizda', href: '#about-us' },
+                  { label: 'Gilam yuvish',  href: '/gilam-yuvish' },
                   { label: 'Xizmatlar',     href: '#services' },
                   { label: 'Baholar',       href: '/baholar' },
                 ].map((l) => (
                   <li key={l.href}>
-                    <a
+                    <Link
                       href={l.href}
-                      className="px-5 py-2.5 text-base font-semibold text-gray-700 rounded-full
-                                 hover:bg-gray-100 transition-colors duration-200 block"
+                      className="px-2 lg:px-4 py-2.5 text-xs lg:text-base font-semibold text-gray-700 rounded-full
+                                 hover:bg-gray-100 transition-colors duration-200 block whitespace-nowrap"
                     >
                       {l.label}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>

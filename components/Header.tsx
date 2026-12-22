@@ -12,7 +12,8 @@ export const Header = ({ variant = 'overlay' }: { variant?: 'overlay' | 'solid' 
 
   const links = [
     { label: 'Biz haqimizda', href: '/#about-us' },
-    { label: 'Hizmatlar', href: '/#services' },
+    { label: 'Gilam yuvish', href: '/gilam-yuvish' },
+    { label: 'Xizmatlar', href: '/#services' },
     { label: 'Baholar', href: '/baholar' },
   ];
 
@@ -57,7 +58,7 @@ export const Header = ({ variant = 'overlay' }: { variant?: 'overlay' | 'solid' 
                 <li key={l.href}>
                   <Link
                     href={l.href}
-                    className="px-5 py-2 text-sm font-semibold text-gray-700 rounded-full
+                    className="px-3 lg:px-5 py-2 text-sm font-semibold text-gray-700 rounded-full whitespace-nowrap
                                hover:bg-gray-100 transition-colors duration-200 block"
                   >
                     {l.label}

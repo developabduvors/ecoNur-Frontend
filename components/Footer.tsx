@@ -55,9 +55,9 @@ export const Footer = () => (
         {/* Nav */}
         <nav className="flex flex-row flex-wrap justify-center gap-x-6 gap-y-2 md:gap-8">
           {[
-            { label: 'Biz haqimizda', href: '#about' },
+            { label: 'Biz haqimizda', href: '/#about-us' },
             { label: 'Gilam yuvish', href: '/gilam-yuvish' },
-            { label: 'Xizmatlar',    href: '#services' },
+            { label: 'Xizmatlar',    href: '/#services' },
             { label: 'Baholar',      href: '/baholar' },
           ].map((item) => (
             <Link

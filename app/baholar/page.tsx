@@ -135,7 +135,8 @@ export default async function BaholarPage() {
               Mijozlar fikrlari va baholari
             </h1>
             <p className="text-lg text-gray-600 mb-8 max-w-3xl leading-relaxed">
-              <strong>Eco Nur</strong> xizmatlari haqida sharhlar: sifat, tezlik va munosabat.
+              <strong>Eco Nur</strong>{' '}
+              xizmatlari haqida sharhlar: sifat, tezlik va munosabat.
               Xizmatimizdan foydalangan bo&apos;lsangiz, siz ham fikringizni yozing.
             </p>
 
@@ -163,6 +164,14 @@ export default async function BaholarPage() {
                     className="bg-[#3a7d1e] text-white font-bold px-6 py-2.5 rounded-full hover:bg-[#2d6316] transition-colors"
                   >
                     Sharh qoldirish
+                  </a>
+                  <a
+                    href={business.googleReviewUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="border border-[#3a7d1e] text-[#3a7d1e] font-bold px-6 py-2.5 rounded-full hover:bg-[#3a7d1e] hover:text-white transition-colors"
+                  >
+                    Google&apos;da baholash
                   </a>
                   <a
                     href={telHref}

@@ -31,6 +31,7 @@ export const business = {
     lng: 69.3464148,
   },
   mapsUrl: 'https://www.google.com/maps?cid=3365148014824580803',
+  googleReviewUrl: 'https://g.page/r/CcPmOkhKaLMuEBM/review',
   priceFrom: 12000,
   priceTo: 15000,
   priceUnit: '1 kv.m',

@@ -135,7 +135,8 @@ export default async function BaholarPage() {
               Mijozlar fikrlari va baholari
             </h1>
             <p className="text-lg text-gray-600 mb-8 max-w-3xl leading-relaxed">
-              <strong>Eco Nur</strong> xizmatlari haqida sharhlar: sifat, tezlik va munosabat.
+              <strong>Eco Nur</strong>{' '}
+              xizmatlari haqida sharhlar: sifat, tezlik va munosabat.
               Xizmatimizdan foydalangan bo&apos;lsangiz, siz ham fikringizni yozing.
             </p>
 

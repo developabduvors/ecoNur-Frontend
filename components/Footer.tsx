@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { motion } from 'framer-motion';
+import { business } from '@/lib/seo';
 import { SERVICE_LINKS } from '@/lib/services';
 
 const TELEGRAM_URL = 'https://t.me/gilamyuvish_econur';
@@ -35,6 +36,16 @@ export const Footer = () => (
           <p className="text-sm text-gray-500 leading-relaxed max-w-xs">
             Toshkentda gilam yuvish va professional tozalash xizmatlari.
           </p>
+          <address className="not-italic text-sm text-gray-500">
+            <a
+              href={business.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-[#3a7d1e] transition-colors"
+            >
+              📍 {`${business.city}, ${business.street}`}
+            </a>
+          </address>
 
           {/* Telegram guruh */}
           <a

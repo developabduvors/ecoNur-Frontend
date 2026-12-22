@@ -1,9 +1,11 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
 import { API_URL } from '@/lib/api';
+import { SERVICE_PATH_BY_ID } from '@/lib/services';
 
 type Service = {
   id: number;
@@ -75,7 +77,7 @@ export const FeatureSection = () => {
             {services.map((s, i) => (
               <motion.div
                 key={s.id}
-                className="flex-shrink-0 rounded-3xl overflow-hidden bg-white shadow-sm group"
+                className="relative flex-shrink-0 rounded-3xl overflow-hidden bg-white shadow-sm group"
                 style={{
                   /* Mobil: 85vw, Desktop: aynan 2 karta sig'sin */
                   width: 'clamp(260px, 85vw, calc(50% - 10px))',
@@ -98,9 +100,13 @@ export const FeatureSection = () => {
 
                 {/* Yashil bar */}
                 <div className="bg-[#3a7d1e] px-4 py-3 md:px-6 md:py-4 flex items-center justify-between gap-2 md:gap-4">
-                  <span className="text-white font-bold text-sm md:text-lg leading-tight min-w-0 truncate">
+                  {/* after:inset-0 makes the whole card clickable */}
+                  <Link
+                    href={SERVICE_PATH_BY_ID[s.id] ?? '/#services'}
+                    className="text-white font-bold text-sm md:text-lg leading-tight min-w-0 truncate after:absolute after:inset-0"
+                  >
                     {s.title}
-                  </span>
+                  </Link>
                   <div className="w-px h-5 md:h-6 bg-white/40 flex-shrink-0" />
                   <span className="text-white/90 text-xs md:text-base whitespace-nowrap flex-shrink-0">
                     {fmt(s.priceFrom)}~{fmt(s.priceTo)} so&apos;m

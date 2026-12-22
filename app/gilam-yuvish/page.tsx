@@ -100,7 +100,8 @@ export default function GilamYuvishPage() {
               <strong>Eco Nur</strong> — Toshkentda professional{' '}
               <strong>gilam yuvish</strong> va tozalash xizmati. 7 yildan ortiq
               tajriba, 3000+ mamnun mijoz. Gilamlaringizni uyingizdan olib ketamiz,
-              professional tozalaymiz va qaytarib yetkazamiz.
+              professional tozalaymiz va qaytarib yetkazamiz. Narxi 1 kv.m uchun 12 000 so&apos;mdan
+              15 000 so&apos;mgacha, odatda 1–2 kunda tayyor bo&apos;ladi. Buyurtma: +998 90 124 35 35.
             </p>
 
             <div className="grid md:grid-cols-2 gap-8 mb-12">
@@ -110,7 +111,7 @@ export default function GilamYuvishPage() {
                 </h2>
                 <p className="text-gray-600 leading-relaxed">
                   Narxi <strong>{business.priceFrom.toLocaleString('uz-UZ')} — {business.priceTo.toLocaleString('uz-UZ')} so&apos;m</strong>{' '}
-                  ({business.priceUnit} uchun). Aniq narx gilam turiga va o&apos;lchamiga
+                  ({`${business.priceUnit} uchun`}). Aniq narx gilam turiga va o&apos;lchamiga
                   bog&apos;liq. Bepul maslahat uchun qo&apos;ng&apos;iroq qiling.
                 </p>
               </section>

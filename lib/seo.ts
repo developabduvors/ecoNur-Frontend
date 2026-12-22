@@ -1,3 +1,5 @@
+import { SERVICE_LINKS } from '@/lib/services';
+
 export const SITE_URL = 'https://www.econur.uz';
 export const SITE_NAME = 'Eco Nur';
 
@@ -33,12 +35,17 @@ export const business = {
   priceUnit: '1 kv.m',
 };
 
+const BUSINESS_ID = `${SITE_URL}/#business`;
+
 export function localBusinessJsonLd() {
   return {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
+    '@id': BUSINESS_ID,
     name: business.name,
     url: SITE_URL,
+    image: `${SITE_URL}${OG_IMAGE.url}`,
+    sameAs: ['https://t.me/gilamyuvish_econur'],
     telephone: business.phone,
     description:
       'Eco Nur — Toshkentda professional gilam yuvish, mebel tozalash va klining xizmatlari. 7+ yillik tajriba, 24/7 xizmat.',
@@ -85,16 +92,10 @@ export function localBusinessJsonLd() {
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Tozalash xizmatlari',
-      itemListElement: [
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'Gilam yuvish',
-            description: 'Professional gilam yuvish xizmati Toshkentda',
-          },
-        },
-      ],
+      itemListElement: SERVICE_LINKS.map(({ label, href }) => ({
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Service', name: label, url: `${SITE_URL}${href}` },
+      })),
     },
   };
 }
@@ -212,6 +213,7 @@ export function serviceJsonLd(name: string, description: string, path: string) {
     description,
     provider: {
       '@type': 'LocalBusiness',
+      '@id': BUSINESS_ID,
       name: business.name,
       url: SITE_URL,
       telephone: business.phone,

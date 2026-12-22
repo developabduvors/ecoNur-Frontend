@@ -23,6 +23,8 @@ export const business = {
   country: 'UZ',
   // Aniq manzil — Google Maps profili bilan AYNAN bir xil bo'lishi shart (NAP izchilligi)
   street: 'Ayri ota',
+  district: 'Toshkent tumani', // in the region, not the city; `city` is the area served
+  region: 'Toshkent viloyati',
   postalCode: '100000',
   geo: {
     lat: 41.4391309,
@@ -51,7 +53,8 @@ export function localBusinessJsonLd() {
     address: {
       '@type': 'PostalAddress',
       streetAddress: business.street,
-      addressLocality: business.city,
+      addressLocality: business.district,
+      addressRegion: business.region,
       ...(business.postalCode ? { postalCode: business.postalCode } : {}),
       addressCountry: business.country,
     },
@@ -176,7 +179,8 @@ export function reviewsJsonLd(
     address: {
       '@type': 'PostalAddress',
       streetAddress: business.street,
-      addressLocality: business.city,
+      addressLocality: business.district,
+      addressRegion: business.region,
       addressCountry: business.country,
     },
     aggregateRating: {

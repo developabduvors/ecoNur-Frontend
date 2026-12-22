@@ -19,7 +19,7 @@ export const AboutSection = () => (
               Eco Nur
             </span>
             {' '}— Toshkentda gilam yuvish, mebel tozalash va professional klining
-            xizmatlari. 7+ yillik tajriba, 3000+ mamnun mijoz.
+            xizmatlari. 7+ yillik tajriba, 3000 ga yaqin mamnun mijoz.
           </p>
           <p className="text-base md:text-lg text-gray-700">
             <Link href="/gilam-yuvish" className="text-[#3a7d1e] font-semibold hover:underline">

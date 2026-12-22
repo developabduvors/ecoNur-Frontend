@@ -154,7 +154,7 @@ export default async function BaholarPage() {
               )}
               <div className="flex-1 text-center sm:text-left">
                 <p className="text-gray-700 leading-relaxed">
-                  7+ yillik tajriba va <strong>3000+ mamnun mijoz</strong>. Mijozlarimizning
+                  7+ yillik tajriba va <strong>3000 ga yaqin mamnun mijoz</strong>. Mijozlarimizning
                   ishonchi — bizning eng katta bahomiz. Siz ham fikringizni qoldiring!
                 </p>
                 <div className="flex flex-wrap gap-3 justify-center sm:justify-start mt-4">

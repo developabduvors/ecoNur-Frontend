@@ -99,7 +99,7 @@ export default function GilamYuvishPage() {
             <p className="text-lg text-gray-600 mb-8 max-w-3xl leading-relaxed">
               <strong>Eco Nur</strong> — Toshkentda professional{' '}
               <strong>gilam yuvish</strong> va tozalash xizmati. 7 yildan ortiq
-              tajriba, 3000+ mamnun mijoz. Gilamlaringizni uyingizdan olib ketamiz,
+              tajriba, 3000 ga yaqin mamnun mijoz. Gilamlaringizni uyingizdan olib ketamiz,
               professional tozalaymiz va qaytarib yetkazamiz. Narxi 1 kv.m uchun 12 000 so&apos;mdan
               15 000 so&apos;mgacha, odatda 1–2 kunda tayyor bo&apos;ladi. Buyurtma: +998 90 124 35 35.
             </p>

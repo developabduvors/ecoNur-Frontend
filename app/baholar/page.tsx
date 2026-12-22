@@ -165,6 +165,14 @@ export default async function BaholarPage() {
                     Sharh qoldirish
                   </a>
                   <a
+                    href={business.googleReviewUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="border border-[#3a7d1e] text-[#3a7d1e] font-bold px-6 py-2.5 rounded-full hover:bg-[#3a7d1e] hover:text-white transition-colors"
+                  >
+                    Google&apos;da baholash
+                  </a>
+                  <a
                     href={telHref}
                     className="border border-[#3a7d1e] text-[#3a7d1e] font-bold px-6 py-2.5 rounded-full hover:bg-[#3a7d1e] hover:text-white transition-colors"
                   >

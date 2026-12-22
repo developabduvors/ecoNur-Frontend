@@ -1,4 +1,4 @@
-import { faqJsonLd } from '@/lib/seo';
+import { faqJsonLd, serializeJsonLd } from '@/lib/seo';
 
 // Kalit so'zli savol-javoblar — Google natijada "rich snippet" qilib ko'rsatadi (CTR ↑).
 // Matnlarda "gilam yuvish", "Toshkent", narx kabi qidiruv so'zlari bor.
@@ -35,7 +35,7 @@ export const FaqSection = () => {
       {/* FAQ rich-snippet — Google qidiruvda savol-javobni ko'rsatadi */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(FAQ_ITEMS)) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqJsonLd(FAQ_ITEMS)) }}
       />
 
       <div className="max-w-screen-xl mx-auto px-6 md:px-16 lg:px-24">

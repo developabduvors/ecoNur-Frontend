@@ -56,7 +56,7 @@ export const FeatureSection = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
         >
-          Hizmatlar
+          Xizmatlar
         </motion.h2>
 
         {/* Scroll wrapper */}

@@ -3,12 +3,14 @@ import Link from 'next/link';
 import { Header } from '@/components/Header';
 import { Contact } from '@/components/Contact';
 import { Footer } from '@/components/Footer';
-import { SITE_URL, business, serviceJsonLd, faqJsonLd, breadcrumbJsonLd } from '@/lib/seo';
+import { OG_IMAGE, SITE_URL, business, serviceJsonLd, faqJsonLd, breadcrumbJsonLd, serializeJsonLd } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: 'Gilam yuvish Toshkent — Eco Nur | Professional gilam tozalash',
+  title: {
+    absolute: 'Gilam yuvish narxi Toshkentda — 12 000 so\'mdan | Eco Nur',
+  },
   description:
-    'Toshkentda gilam yuvish xizmati. Eco Nur — professional gilam tozalash, 12 000 so\'mdan. Bepul olib ketish va yetkazish. 7+ yillik tajriba, 24/7 qo\'ng\'iroq: +998 90 124 35 35.',
+    'Gilam yuvish narxi 1 kv.m uchun 12 000–15 000 so\'m. Jun, ipak, sintetik va viskoza gilamlar, yuvish jarayoni va muddati. Toshkent bo\'ylab bepul olib ketamiz.',
   keywords: [
     'gilam yuvish',
     'gilam yuvish toshkent',
@@ -26,13 +28,13 @@ export const metadata: Metadata = {
     siteName: 'Eco Nur',
     locale: 'uz_UZ',
     type: 'website',
-    images: [{ url: '/img/images.jpg', width: 1200, height: 630, alt: 'Gilam yuvish — Eco Nur' }],
+    images: [{ ...OG_IMAGE, alt: 'Gilam yuvish — Eco Nur' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Gilam yuvish Toshkent — Eco Nur',
     description: 'Professional gilam yuvish 12 000 so\'mdan. Bepul yetkazish, 24/7.',
-    images: ['/img/images.jpg'],
+    images: [OG_IMAGE.url],
   },
   robots: {
     index: true,
@@ -77,15 +79,15 @@ export default function GilamYuvishPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqLd) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbLd) }}
       />
       <div className="min-h-screen flex flex-col bg-white">
         <Header variant="solid" />

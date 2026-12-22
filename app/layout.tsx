@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { SITE_URL, SITE_NAME, localBusinessJsonLd } from "@/lib/seo";
+import { OG_IMAGE, SITE_URL, SITE_NAME, localBusinessJsonLd, serializeJsonLd } from "@/lib/seo";
 import { ReviewPrompt } from "@/components/ReviewPrompt";
 import "./globals.css";
 
@@ -14,22 +14,15 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const OG_IMAGE = {
-  url: "/img/images.jpg", // TODO: 1200×630 og-image.jpg bilan almashtiring
-  width: 1200,
-  height: 630,
-  alt: "Eco Nur — Toshkentda gilam yuvish xizmati",
-};
-
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   applicationName: SITE_NAME,
   title: {
-    default: "Gilam yuvish Toshkent — Eco Nur | Bepul olib kelib-ketish 24/7",
+    default: "Gilam yuvish Toshkent — Eco Nur | Bepul olib ketish 24/7",
     template: "%s | Eco Nur",
   },
   description:
-    "Toshkentda professional gilam yuvish 12 000 so'mdan ✅ Bepul olib ketamiz va 1-2 kunda toza, hidsiz qaytaramiz. 7+ yil tajriba, 3000+ mamnun mijoz, 24/7. ☎ +998 90 124 35 35 — hoziroq qo'ng'iroq qiling.",
+    "Toshkentda gilam, yumshoq mebel va korpacha yuvish. Gilamni bepul olib ketamiz, 1-2 kunda toza va quruq qaytaramiz. 7+ yil tajriba, 24/7: +998 90 124 35 35.",
   keywords: [
     "gilam yuvish",
     "gilam yuvish toshkent",
@@ -55,7 +48,7 @@ export const metadata: Metadata = {
     title: "Gilam yuvish Toshkent — Eco Nur | 12 000 so'mdan",
     description:
       "Professional gilam, mebel va korpacha tozalash Toshkentda. Bepul olib ketish va yetkazish, 24/7 xizmat.",
-    images: [OG_IMAGE],
+    images: [{ ...OG_IMAGE, alt: "Eco Nur — Toshkentda gilam yuvish xizmati" }],
   },
   twitter: {
     card: "summary_large_image",
@@ -93,7 +86,7 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(localBusinessJsonLd()),
+            __html: serializeJsonLd(localBusinessJsonLd()),
           }}
         />
         {children}

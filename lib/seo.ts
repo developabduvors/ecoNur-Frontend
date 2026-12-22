@@ -1,6 +1,19 @@
 export const SITE_URL = 'https://www.econur.uz';
 export const SITE_NAME = 'Eco Nur';
 
+// Shared social preview image; the declared size must match the real file
+export const OG_IMAGE = {
+  url: '/img/og-image.jpg',
+  width: 1200,
+  height: 630,
+};
+
+// JSON.stringify leaves "<" as is, so user text containing "</script>" could
+// close the JSON-LD tag and run as code. The escaped form parses identically.
+export function serializeJsonLd(data: unknown): string {
+  return JSON.stringify(data).replace(/</g, '\\u003c');
+}
+
 export const business = {
   name: 'Eco Nur',
   phone: '+998901243535',
@@ -161,7 +174,7 @@ export function reviewsJsonLd(
     name: business.name,
     url: SITE_URL,
     telephone: business.phone,
-    image: `${SITE_URL}/img/images.jpg`,
+    image: `${SITE_URL}${OG_IMAGE.url}`,
     address: {
       '@type': 'PostalAddress',
       streetAddress: business.street,

@@ -4,15 +4,15 @@ import { Header } from '@/components/Header';
 import { Contact } from '@/components/Contact';
 import { Footer } from '@/components/Footer';
 import { ReviewForm } from '@/components/ReviewForm';
-import { SITE_URL, business, reviewsJsonLd, breadcrumbJsonLd } from '@/lib/seo';
+import { OG_IMAGE, SITE_URL, business, reviewsJsonLd, breadcrumbJsonLd, serializeJsonLd } from '@/lib/seo';
 import { API_URL } from '@/lib/api';
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'Mijozlar fikrlari va sharhlari — Eco Nur | Gilam yuvish Toshkent',
+    absolute: 'Mijozlar sharhlari — Eco Nur | Gilam yuvish Toshkent',
   },
   description:
-    "Eco Nur mijozlari sharhlari va baholari. Toshkentda gilam yuvish, mebel va korpacha tozalash xizmatlari haqida real fikrlar. 3000+ mamnun mijoz, o'rtacha baho 4.9/5.",
+    "Eco Nur haqida mijozlar sharhlari va baholari: Toshkentda gilam yuvish, yumshoq mebel va korpacha tozalash sifati va muddati. O'z fikringizni ham qoldiring.",
   keywords: [
     'eco nur sharhlar',
     'eco nur fikrlar',
@@ -26,18 +26,18 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Mijozlar fikrlari va sharhlari — Eco Nur',
     description:
-      "Eco Nur mijozlarining real sharhlari. 3000+ mamnun mijoz, o'rtacha baho 4.9/5. Gilam, mebel va korpacha yuvish.",
+      "Gilam, mebel va korpacha yuvish haqida mijozlar fikri. Siz ham sharh qoldiring.",
     url: `${SITE_URL}/baholar`,
     siteName: 'Eco Nur',
     locale: 'uz_UZ',
     type: 'website',
-    images: [{ url: '/img/images.jpg', width: 1200, height: 630, alt: 'Eco Nur — mijozlar fikrlari' }],
+    images: [{ ...OG_IMAGE, alt: 'Eco Nur — mijozlar fikrlari' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Mijozlar fikrlari va sharhlari — Eco Nur',
-    description: "Eco Nur mijozlarining real sharhlari. O'rtacha baho 4.9/5.",
-    images: ['/img/images.jpg'],
+    description: "Gilam, mebel va korpacha yuvish haqida mijozlar fikri.",
+    images: [OG_IMAGE.url],
   },
   robots: {
     index: true,
@@ -53,27 +53,8 @@ type Review = {
   rating: number; // 1–5
   text: string;
   service: string;
+  isSample?: boolean; // written by the business, not a customer
 };
-
-// Backend o'chiq/bo'sh bo'lsa ishlatiladigan zaxira sharhlar
-const fallbackReviews: Review[] = [
-  { author: 'Dilnoza Karimova', date: '2026-05-18', rating: 5, service: 'Gilam yuvish',
-    text: "Gilamni uydan olib ketishdi, ikki kunda yangidek qilib qaytarishdi. Hidi ham, dog'lari ham qolmagan. Juda mamnunman, rahmat!" },
-  { author: 'Sardor To\'xtayev', date: '2026-05-02', rating: 5, service: 'Yumshoq mebel',
-    text: 'Divan va kreslolarni tozalatdim. Natija ajoyib, eski mebel yangidek bo\'ldi. Ustalar o\'z ishini biladi, vaqtida kelishdi.' },
-  { author: 'Madina Yusupova', date: '2026-04-21', rating: 5, service: 'Korpa-korpacha',
-    text: 'Korpachalarni yuvdirdim, narxi ham hamyonbop ekan. Bepul olib ketib, bepul yetkazib berishdi. Kelasi safar yana murojaat qilaman.' },
-  { author: 'Jasur Rahimov', date: '2026-04-09', rating: 4, service: 'Gilam yuvish',
-    text: 'Sifati zo\'r, gilamim tozalandi. Faqat bir oz kechikishdi, lekin oldindan ogohlantirishdi. Umuman olganda tavsiya qilaman.' },
-  { author: 'Nilufar Abdullayeva', date: '2026-03-27', rating: 5, service: 'Gilam yuvish',
-    text: "Bolalar gilamida ko'p dog'lar bor edi, hammasini ketkazishdi. Allergiyamiz bor, ekologik vositalar ishlatishlari juda muhim bo'ldi." },
-  { author: 'Bekzod Qodirov', date: '2026-03-15', rating: 5, service: 'Burchatka va kafel',
-    text: 'Telegram orqali yozdim, darrov javob berishdi. Burchatka va kafelni tozalatdim, xizmat tez va sifatli. 24/7 ishlashlari qulay.' },
-  { author: 'Gulbahor Ismoilova', date: '2026-02-28', rating: 5, service: 'Gilam yuvish',
-    text: "Bir necha yildan beri faqat Eco Nur'ga gilam yuvdiraman. Hech qachon ko'ngilni qoldirishmagan, doimo toza va o'z vaqtida." },
-  { author: 'Otabek Nazarov', date: '2026-02-10', rating: 5, service: 'Gilam yuvish',
-    text: 'Katta jun gilam edi, boshqa joylar olishni xohlamadi. Eco Nur muammosiz oldi va a\'lo darajada yuvdi. Professional jamoa!' },
-];
 
 // Sharhlarni serverda olamiz (5 daqiqada bir yangilanadi). JSON-LD ham
 // shu ro'yxatdan quriladi — ko'rinadigan sharh va schema doim mos bo'ladi.
@@ -82,9 +63,9 @@ async function getReviews(): Promise<Review[]> {
     const res = await fetch(`${API_URL}/api/reviews`, { next: { revalidate: 300 } });
     if (!res.ok) throw new Error();
     const json = await res.json();
-    if (json.success && Array.isArray(json.data) && json.data.length) return json.data;
-  } catch { /* backend o'chiq — fallback */ }
-  return fallbackReviews;
+    if (json.success && Array.isArray(json.data)) return json.data;
+  } catch { /* backend o'chiq — sahifa sharhlarsiz ochiladi */ }
+  return [];
 }
 
 const UZ_MONTHS = ['Yanvar', 'Fevral', 'Mart', 'Aprel', 'May', 'Iyun', 'Iyul', 'Avgust', 'Sentabr', 'Oktabr', 'Noyabr', 'Dekabr'];
@@ -109,10 +90,15 @@ function Stars({ rating }: { rating: number }) {
 
 export default async function BaholarPage() {
   const reviews = await getReviews();
-  const avg = (reviews.reduce((s, r) => s + r.rating, 0) / reviews.length).toFixed(1);
+  // Samples must never count towards the rating or reach Google as reviews
+  const customerReviews = reviews.filter((r) => !r.isSample);
+  const hasRating = customerReviews.length > 0;
+  const average = hasRating
+    ? customerReviews.reduce((s, r) => s + r.rating, 0) / customerReviews.length
+    : 0;
 
-  const reviewsLd = reviewsJsonLd(
-    reviews.map((r) => ({ author: r.author, date: r.date, rating: r.rating, text: r.text })),
+  const reviewsLd = hasRating && reviewsJsonLd(
+    customerReviews.map((r) => ({ author: r.author, date: r.date, rating: r.rating, text: r.text })),
   );
   const breadcrumbLd = breadcrumbJsonLd([
     { name: 'Bosh sahifa', path: '/' },
@@ -123,8 +109,10 @@ export default async function BaholarPage() {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(reviewsLd) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
+      {reviewsLd && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(reviewsLd) }} />
+      )}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbLd) }} />
 
       <div className="min-h-screen flex flex-col bg-white">
         <Header variant="solid" />
@@ -147,19 +135,23 @@ export default async function BaholarPage() {
               Mijozlar fikrlari va baholari
             </h1>
             <p className="text-lg text-gray-600 mb-8 max-w-3xl leading-relaxed">
-              <strong>Eco Nur</strong> xizmatlaridan foydalangan mijozlarning real sharhlari.
-              Sifat, tezlik va munosabat haqida ularning o&apos;z so&apos;zlari bilan.
+              <strong>Eco Nur</strong> xizmatlari haqida sharhlar: sifat, tezlik va munosabat.
+              Xizmatimizdan foydalangan bo&apos;lsangiz, siz ham fikringizni yozing.
             </p>
 
             {/* ── Umumiy baho ── */}
             <div className="bg-[#e4e4e4] rounded-3xl px-7 py-7 md:px-10 md:py-8 mb-10
                             flex flex-col sm:flex-row items-center gap-6 sm:gap-10">
-              <div className="text-center">
-                <div className="text-5xl md:text-6xl font-extrabold text-black leading-none">{avg}</div>
-                <div className="mt-2"><Stars rating={5} /></div>
-                <div className="text-sm text-gray-500 mt-1">{reviews.length} ta sharh asosida</div>
-              </div>
-              <div className="hidden sm:block w-px self-stretch bg-gray-300" />
+              {hasRating && (
+                <>
+                  <div className="text-center">
+                    <div className="text-5xl md:text-6xl font-extrabold text-black leading-none">{average.toFixed(1)}</div>
+                    <div className="mt-2"><Stars rating={Math.round(average)} /></div>
+                    <div className="text-sm text-gray-500 mt-1">{customerReviews.length} ta sharh asosida</div>
+                  </div>
+                  <div className="hidden sm:block w-px self-stretch bg-gray-300" />
+                </>
+              )}
               <div className="flex-1 text-center sm:text-left">
                 <p className="text-gray-700 leading-relaxed">
                   7+ yillik tajriba va <strong>3000+ mamnun mijoz</strong>. Mijozlarimizning
@@ -197,7 +189,7 @@ export default async function BaholarPage() {
                       </span>
                       <div className="min-w-0">
                         <figcaption className="font-semibold text-black truncate">{r.author}</figcaption>
-                        <span className="text-xs text-gray-400">{dateLabel(r.date)}</span>
+                        <span className="text-xs text-gray-400">{r.isSample ? 'Namuna' : dateLabel(r.date)}</span>
                       </div>
                     </div>
                     <Stars rating={r.rating} />

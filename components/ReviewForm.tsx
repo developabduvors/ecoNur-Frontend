@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { refreshReviews } from '@/app/baholar/actions';
 import { API_URL } from '@/lib/api';
 
 const SERVICES = [
@@ -33,6 +34,8 @@ export const ReviewForm = () => {
       });
       if (!res.ok) throw new Error();
       setStatus('done');
+      // The review is saved already: a failed refresh only delays its appearance
+      await refreshReviews().catch(() => {});
       // bahоlagani belgilansin — banner qayta chiqmaydi
       try { localStorage.setItem('econur_reviewed', '1'); } catch {}
     } catch {
@@ -46,7 +49,7 @@ export const ReviewForm = () => {
         <p className="text-2xl mb-2">🌿</p>
         <p className="font-bold text-black">Fikringiz uchun rahmat!</p>
         <p className="text-sm text-gray-600 mt-1">
-          Sharhingiz qabul qilindi. Tekshiruvdan so&apos;ng sahifada chiqadi.
+          Sharhingiz shu sahifada chiqdi.
         </p>
       </div>
     );

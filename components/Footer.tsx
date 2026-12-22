@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { motion } from 'framer-motion';
+import { SERVICE_LINKS } from '@/lib/services';
 
 const TELEGRAM_URL = 'https://t.me/gilamyuvish_econur';
 
@@ -56,8 +57,7 @@ export const Footer = () => (
         <nav className="flex flex-row flex-wrap justify-center gap-x-6 gap-y-2 md:gap-8">
           {[
             { label: 'Biz haqimizda', href: '/#about-us' },
-            { label: 'Gilam yuvish', href: '/gilam-yuvish' },
-            { label: 'Xizmatlar',    href: '/#services' },
+            ...SERVICE_LINKS,
             { label: 'Baholar',      href: '/baholar' },
           ].map((item) => (
             <Link

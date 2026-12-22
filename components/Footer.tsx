@@ -43,7 +43,7 @@ export const Footer = () => (
               rel="noopener noreferrer"
               className="hover:text-[#3a7d1e] transition-colors"
             >
-              📍 {`${business.city}, ${business.street}`}
+              📍 {`${business.district}, ${business.street}`}
             </a>
           </address>
 

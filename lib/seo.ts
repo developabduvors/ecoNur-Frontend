@@ -22,14 +22,13 @@ export const business = {
   city: 'Toshkent',
   country: 'UZ',
   // Aniq manzil — Google Maps profili bilan AYNAN bir xil bo'lishi shart (NAP izchilligi)
-  street: 'Quruvchi mahalla',
-  district: 'Yunusobod tumani',
-  postalCode: '', // bilsangiz qo'shing: masalan '100000'
-  // Geo-koordinata — Maps'da nuqtangizni o'ng tugma bilan bosib nusxalang, keyin shu yerga yozing
+  street: 'Ayri ota',
+  postalCode: '100000',
   geo: {
-    lat: 41.2876351, // Google Maps'dan olingan aniq koordinata
-    lng: 69.228153,
+    lat: 41.4391309,
+    lng: 69.3464148,
   },
+  mapsUrl: 'https://www.google.com/maps?cid=3365148014824580803',
   priceFrom: 12000,
   priceTo: 15000,
   priceUnit: '1 kv.m',
@@ -45,7 +44,7 @@ export function localBusinessJsonLd() {
     name: business.name,
     url: SITE_URL,
     image: `${SITE_URL}${OG_IMAGE.url}`,
-    sameAs: ['https://t.me/gilamyuvish_econur'],
+    sameAs: ['https://t.me/gilamyuvish_econur', business.mapsUrl],
     telephone: business.phone,
     description:
       'Eco Nur — Toshkentda professional gilam yuvish, mebel tozalash va klining xizmatlari. 7+ yillik tajriba, 24/7 xizmat.',
@@ -53,8 +52,6 @@ export function localBusinessJsonLd() {
       '@type': 'PostalAddress',
       streetAddress: business.street,
       addressLocality: business.city,
-      // Tuman — region maydonida hududiy signal beradi
-      addressRegion: business.district,
       ...(business.postalCode ? { postalCode: business.postalCode } : {}),
       addressCountry: business.country,
     },
@@ -67,7 +64,7 @@ export function localBusinessJsonLd() {
             longitude: business.geo.lng,
           },
           // Xaritadagi aniq nuqtaga bevosita havola — lokal reyting signali
-          hasMap: `https://www.google.com/maps?q=${business.geo.lat},${business.geo.lng}`,
+          hasMap: business.mapsUrl,
         }
       : {}),
     areaServed: {
@@ -180,7 +177,6 @@ export function reviewsJsonLd(
       '@type': 'PostalAddress',
       streetAddress: business.street,
       addressLocality: business.city,
-      addressRegion: business.district,
       addressCountry: business.country,
     },
     aggregateRating: {
